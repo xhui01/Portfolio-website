@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<!--
+  PORTFOLIO V3: minimalist illustration style
+  Style: cream paper, flat geometric shapes (arches, circles, leaves), muted greens, one warm orange accent, light wide letter spacing.
+  File map: assets/css/style_001.css = looks | index.html = content + illustration | assets/js/main_001.js = projects list | assets/js/motion.js + motion.css = animation
+  Search for "EDIT:" to find what you will change most.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<!-- EDIT: tab title and share text -->
+<title>Xu Hui, Graphic designer | Portfolio 2026</title>
+<meta name="description" content="Portfolio 2026 of Xu Hui, a graphic designer who makes posters, websites and games.">
+<meta property="og:title" content="Xu Hui, Graphic designer | Portfolio 2026">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Posters, websites and games by Xu Hui, a graphic designer.">
+<!-- EDIT: after you publish, replace YOUR-USERNAME with your GitHub name so shared links show the picture (og-image.png is included) -->
+<meta property="og:image" content="https://YOUR-USERNAME.github.io/portfolio/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F0E6">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Xu Hui","jobTitle":"Graphic designer"}</script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23F4C46A%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- One light, wide typeface for the whole site (like the letters in your reference) -->
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/style_001.css">
+
+<link rel="stylesheet" href="assets/css/motion.css">
+<link rel="stylesheet" href="assets/css/features.css">
+
+<!-- BACKGROUNDS: load after style, motion and features -->
+<link rel="stylesheet" href="assets/css/backgrounds.css">
+
+<link rel="stylesheet" href="assets/css/particle-morph.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main"><a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+<div class="mbar"><span class="brand">Xu Hui</span><button class="menu-btn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><i></i><i></i></button></div>
+<div id="menu" aria-label="Menu"></div>
+
+<!-- Move Lens here so it sits on top of the entire site -->
+<span class="glass-lens" aria-hidden="true"></span>
+
+<!-- HERO: layout like your reference. Title on top, name on the left, year on the right, character at the bottom -->
+<header class="hero" id="top">
+  <div class="title"><h1>Portfolio</h1><i></i></div>
+  <div class="who"><p class="name">Xu Hui</p><p class="role">Graphic designer</p><p class="cta"><a class="btn" href="#projects">See my work</a></p></div> <!-- EDIT: name and position -->
+  <p class="year">2026</p>
+  <div class="art-hero">
+    <!-- THE ILLUSTRATION (SVG). Drawn from your photo: dark hair with a centre parting, clear round glasses, a big smile, navy blazer, cream blouse.
+         "defs" holds reusable parts (grain texture, leaf, background shapes, the person). The same person is reused in the About section. -->
+    <svg viewBox="0 0 640 600" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Illustration of Xu Hui, smiling, wearing round glasses and a navy blazer">
+      <defs>
+        <!-- paper grain that sits on top of the shapes, like the reference -->
+        <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 .1  0 0 0 0 .15  0 0 0 0 .1  0 0 0 .5 -.14" result="g"/>
+          <feComposite in="g" in2="SourceAlpha" operator="in" result="gg"/><feBlend in="SourceGraphic" in2="gg" mode="multiply"/></filter>
+        <path id="leaf" d="M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z"/>
+
+<!-- BACKGROUND SHAPES: halo, arches, circles, sun, branch -->
+        <g id="bg" filter="url(#grain)">
+          <circle cx="320" cy="285" r="172" fill="#DCE7C6"/>
+          <path d="M40 600V270A65 65 0 0 1 105 205V600Z" fill="#5B8F5B"/><path d="M105 600V205A65 65 0 0 1 170 270V600Z" fill="#2F6150"/>
+          <path d="M470 600V290A65 65 0 0 1 535 225V600Z" fill="#A6C58E"/><path d="M535 600V225A65 65 0 0 1 600 290V600Z" fill="#86AF73"/>
+          <circle cx="150" cy="600" r="92" fill="#7DA866"/><circle cx="500" cy="600" r="82" fill="#5B8F5B"/>
+          <circle cx="95" cy="470" r="46" fill="#86AF73"/><circle cx="548" cy="430" r="46" fill="#2F6150"/>
+          <circle cx="112" cy="96" r="46" fill="#F4C46A"/>
+          <!-- pale leaves on the left arch -->
+          <g class="sway">
+          <g fill="#D5E2BC"><use href="#leaf" transform="translate(98 565) rotate(-32) scale(1.2)"/><use href="#leaf" transform="translate(98 565) rotate(4) scale(1.35)"/><use href="#leaf" transform="translate(98 565) rotate(36) scale(1.15)"/></g>
+          </g>
+          <!-- branch bottom right, sways gently -->
+        <g transform="translate(-40, 320)">
+          <g class="sway">
+            <path d="M576 24C562 96 548 170 542 262" fill="none" stroke="#2F6150" stroke-width="3"/>
+            <g fill="#DCE7C6">
+              <use href="#leaf" transform="translate(574 56) rotate(-55) scale(.85)"/>
+              <use href="#leaf" transform="translate(558 138) rotate(-55) scale(.85)"/>
+              <use href="#leaf" transform="translate(547 212) rotate(-55) scale(.8)"/>
+            </g>
+            <g fill="#F4C46A">
+              <use href="#leaf" transform="translate(576 24) rotate(8) scale(.8)"/>
+              <use href="#leaf" transform="translate(567 98) rotate(58) scale(.85)"/>
+              <use href="#leaf" transform="translate(552 174) rotate(58) scale(.85)"/>
+              <use href="#leaf" transform="translate(543 250) rotate(58) scale(.8)"/>
+            </g>
+          </g>
+        </g>
+        </g><!-- end of #bg (this closing tag was missing, so the character was nested inside the background and drawn twice) -->
+
+        <!-- CHARACTER DEFINITION -->
+        <g id="person" filter="url(#grain)">
+          <image href="assets/images/character.png" x="80" y="120" width="480" height="480" preserveAspectRatio="xMidYMid meet"/>
+        </g>
+      </defs>
+
+      <use href="#bg"/>
+      <use href="#person"/>
+    </svg>
+  </div>
+</header>
+
+<main id="main">
+<section id="about" class="about rise">
+  <h2>About</h2>
+  <div class="about-grid">
+    <!-- same illustration, cropped into an arch -->
+    <svg class="portrait" viewBox="110 90 420 510" role="img" aria-label="Illustrated portrait of Xu Hui"><rect x="110" y="90" width="420" height="510" fill="#EAE4D3"/><use href="#bg"/><use href="#person"/></svg>
+    <!-- EDIT: your intro, 2 to 3 sentences -->
+    <p style="margin-bottom: 60px;"> 
+      I’m Xu Hui, a graphic designer who loves calm layouts, 
+      bold ideas and a little playfulness. I design posters, websites and game visuals in Illustrator, Photoshop and Figma, 
+      and I can code in HTML, CSS, Python and C#, so I can build what I design. I’m looking for a design role where I can do both.</p>
+  </div>
+</section>
+
+<section id="projects" class="rise">
+  <h2>Projects</h2>
+  <!-- 3D RING: the cards are built by main_001.js from the projects list. Drag to spin, click a card to open it. -->
+  <div class="ring" id="ring" role="region" aria-label="Project gallery. Drag to spin, or use the arrow buttons.">
+    <div class="ring-stage" data-lens-off>
+      <ul class="ring-spin" id="ring-spin"></ul>
+    </div>
+    <div class="ring-ui">
+      <button class="ring-btn" type="button" data-ring-go="-1" aria-label="Previous project">&#8249;</button>
+      <p class="ring-now" id="ring-now" aria-hidden="true"></p>
+      <button class="ring-btn" type="button" data-ring-go="1" aria-label="Next project">&#8250;</button>
+    </div>
+    <p class="ring-hint"></p>
+  </div>
+</section>
+<dialog id="dlg" aria-label="Project details"></dialog>
+<!-- STORY: scrolling plays the video. The glass cards follow the cues (0 = start of the video, 1 = end). EDIT the text and the cue numbers -->
+<section id="story" class="story" data-story-stage aria-label="Behind the scenes">
+  <div class="story-head rise"><h2>Story</h2></div>
+  <div class="story-track">
+    <div class="story-sticky" tabindex="0" role="group" aria-label="Scroll, drag or use the arrow keys to play the film">
+      <!-- EDIT: your video. For smooth scrubbing, encode it with the command in the guide, then use the new file name here -->
+      <video data-story-film src="assets/videos/blender/finish-animation.mp4" poster="assets/images/covers/blender.png" muted playsinline preload="auto"></video>
+      <!-- <div class="story-hint glass">Scroll or drag to play</div> -->
+      <div class="story-cards" aria-live="polite">
+        <article class="story-card glass" data-story-cue="0"><span>1</span><h3>Block out</h3><p>Every scene starts as simple shapes. I place the characters and props first, then add detail.</p></article>
+        <article class="story-card glass" data-story-cue="0.25"><span>2</span><h3>Light</h3><p>Lighting sets the mood. I test warm and cool colours until the scene feels right.</p></article>
+        <article class="story-card glass" data-story-cue="0.5"><span>3</span><h3>Move</h3><p>Characters come alive with keyframes and Grease Pencil lines that keep a hand drawn look.</p></article>
+        <article class="story-card glass" data-story-cue="0.75"><span>4</span><h3>Render</h3><p>The final render brings colour, effects and sound together into one short film.</p></article>
+      </div>
+      <div class="story-bar" aria-hidden="true"><i data-story-progress></i></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TAGLINE: one big statement. Words light up one by one as you scroll past -->
+<section class="tagline" aria-label="Tagline">
+  <!-- EDIT: the one sentence you want people to remember (two lines or more) -->
+  <p id="tagline">Calm layouts, warm colour and ideas that stay with people long after they scroll away.</p>
+</section>
+
+<section id="skills" class="rise">
+  <h2>Skills</h2>
+  <div class="chips"><b>Design</b><span class="chip">Adobe Illustrator</span><span class="chip">Adobe Photoshop</span><span class="chip">Figma</span><span class="chip">Poster design</span></div>
+  <div class="chips"><b>Build</b><span class="chip">Python</span><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Wix</span><span class="chip">Unity</span><span class="chip">C#</span></div>
+  <div class="chips"><b>Additional Skills</b><span class="chip">Blender</span><span class="chip">Photography</span><span class="chip">Videography</span><span class="chip">CapCut</span></div>
+</section>
+
+<!-- PROCESS: how you work, in three steps. EDIT the wording -->
+<section id="process" class="rise">
+  <h2>Process</h2>
+  <ol class="steps">
+    <li><span>1</span><h3>Listen</h3><p>I start with the goal, the audience and the place where the design will be seen.</p></li>
+    <li><span>2</span><h3>Sketch</h3><p>Rough ideas and colour studies come early, so changes stay small and quick.</p></li>
+    <li><span>3</span><h3>Deliver</h3><p>Final files are made ready for print and screen, with the source files included.</p></li>
+  </ol>
+</section>
+
+<!-- EXPERIENCE: Newest first -->
+<section id="experience" class="rise">
+  <h2>Experience</h2>
+  <ol class="tl">
+    <li>
+      <time>Apr 2026 – Jul 2026</time>
+      <h3>Junior Graphic Designer, Pure Medisciences (M) Sdn Bhd</h3>
+      <p>Designed marketing posters, video thumbnails, brochures, and custom social media cover images for digital content branding.</p>
+    </li>
+    <li>
+      <time>Mar 2025 – Sep 2025</time>
+      <h3>Multimedia Graphic Designer Intern, Raffles American School</h3>
+      <p>Produced promotional event posters, captured photography, and edited videography content while generating social media graphics.</p>
+    </li>
+    <li>
+      <time>Aug 2022 – Sep 2022</time>
+      <h3>Tutor, Wisdom Mutiara Mas</h3>
+      <p>Guided students in effective study strategies, homework completion, and targeted exam preparation.</p>
+    </li>
+    <li>
+      <time>Jul 2021 – Sep 2021</time>
+      <h3>Designer's Assistant, IT Specialist</h3>
+      <p>Created digital marketing materials and optimized visual design assets based on user feedback.</p>
+    </li>
+    <li>
+      <time>Oct 2021 – Dec 2025</time>
+      <h3>B.Sc. in Mathematics Computer Graphics, Universiti Malaysia Sabah</h3>
+      <p>Graduated with 3.43 CGPA. Recipient of the Asian Youth Innovation Gold Award (Youth) and developed a 2D/3D Chinese Calligraphy Bezier curve modeling system.</p>
+    </li>
+  </ol>
+  
+</section>
+
+<section id="contact" class="contact rise">
+  <h2>Contact</h2>
+  <a class="mail" href="mailto:jqi3101@gmail.com">jqi3101@gmail.com</a>
+  
+  <div class="links">
+    <!-- Active Social Links -->
+    <a href="https://www.linkedin.com/in/xu-hui-littlesloth/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/xhui01?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>
+    
+    <!-- Active CV Download Link -->
+    <a href="assets/docs/xu-hui-cv.pdf" download="xu-hui-cv.pdf">Download CV</a>
+  </div>
+</section>
+
+</main>
+
+<script src="assets/js/main_001.js"></script>
+
+<script src="assets/js/particle-morph.js"></script>
+
+<script src="assets/js/motion.js"></script>
+<script src="assets/js/features.js"></script>
+
+<script src="assets/js/scroll-stage.js"></script>
+
+</body>
+</html>

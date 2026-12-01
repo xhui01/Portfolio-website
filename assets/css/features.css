@@ -1,0 +1,82 @@
+/* ==========================================================================
+   FEATURES LAYER: liquid glass, glass cursor lens, scroll story video.
+   Load AFTER motion.css:  <link rel="stylesheet" href="assets/css/features.css">
+   Uses your own tokens (--paper, --deep, --orange, --pale, --sun, --ease) and your m-tumble keyframes from motion.css.
+   ========================================================================== */
+:root{--glass-rim:conic-gradient(from 210deg,#F4C46A,#A6C58E,#8FB4DE,#F2B8A0,#F4C46A)} /* soft rainbow edge in your palette */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---- 1. LIQUID GLASS (frosted pane, light edges, thin rainbow rim) ---- */
+.glass{position:relative;background:rgba(251,248,240,.42);-webkit-backdrop-filter:blur(14px) saturate(1.5) brightness(1.04);backdrop-filter:blur(14px) saturate(1.5) brightness(1.04);
+  box-shadow:inset 0 1px rgba(255,255,255,.92),inset 0 -1px rgba(31,59,53,.08),inset 0 0 0 1px rgba(255,255,255,.45),inset 0 10px 24px -14px rgba(255,255,255,.8),0 18px 44px -22px rgba(31,59,53,.35)}
+.glass::before,.glass-lens::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--glass-rim);opacity:.6;pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+/* ---- 2. CURSOR LENS (follows the mouse over the whole page; features.js hides it in Story, Dress up and pop ups) ---- */
+/* The normal cursor is hidden ONLY while the lens is showing (class lens-active on <html>, set by features.js).
+   So it is never hidden for keyboard users, reduced motion, touch screens, pop ups, or the Story and Dress up sections.
+   Links and buttons keep their own hand cursor on top of the lens. */
+html.lens-active, html.lens-active body { cursor: none; }
+
+.glass-lens {
+  --lens: clamp(60px, 10vw, 120px);
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 999;
+  width: var(--lens);
+  aspect-ratio: 1;
+  margin: calc(var(--lens) / -2) 0 0 calc(var(--lens) / -2);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  scale: .6;
+  transform: translate3d(var(--lx, 0px), var(--ly, 0px), 0);
+  will-change: transform;
+  transition: opacity 300ms var(--ease), scale 500ms var(--ease);
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 34%),
+              radial-gradient(circle at 70% 82%, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0) 40%);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .85),
+              inset 0 -6px 14px -6px rgba(244, 196, 106, .4),
+              inset 0 0 0 1px rgba(255, 255, 255, .6),
+              0 0 0 1.5px rgba(35, 74, 64, .28),
+              0 14px 30px -12px rgba(31, 59, 53, .5);
+  -webkit-backdrop-filter: blur(2px) saturate(1.5);
+  backdrop-filter: blur(2px) saturate(1.5);                      /* fallback for browsers that cannot bend the background */
+}
+.glass-lens::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--deep)} /* pointer position, because the normal cursor is hidden */
+.lens-warp .glass-lens {                                          /* Chrome and Edge */
+  -webkit-backdrop-filter: url(#lens-bend) saturate(1.45) brightness(1.04);
+  backdrop-filter: url(#lens-bend) saturate(1.45) brightness(1.04);
+}
+.lens-active .glass-lens { opacity: 1; scale: 1; }
+
+/* ---- 3. STORY: a tall track, a sticky stage, a video that is scrubbed by scrolling, glass cards that follow the cues ---- */
+.story{max-width:none;padding:0}
+.story-head{max-width:1100px;margin:0 auto;padding:var(--s96) var(--s24) var(--s48)}
+.story-head h2{margin-bottom:0}
+.story-track{position:relative;height:320vh}
+.story-sticky{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;align-items:end;background:var(--paper2);cursor:grab;touch-action:pan-y}
+.story-sticky.is-drag{cursor:grabbing}
+.story-sticky:focus-visible{outline:2px solid var(--deep);outline-offset:-6px}
+.story-sticky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story-cards{position:relative;z-index:2;display:grid;width:100%;max-width:1100px;margin:0 auto;padding:0 var(--s24) var(--s96)}
+.story-card.glass{background:rgba(251,248,240,.66)}   /* a little more solid than the default glass so the text stays easy to read on any video */
+.story-card{grid-area:1/1;max-width:420px;padding:var(--s24);border-radius:var(--r-3xl,24px);opacity:0;visibility:hidden;transition:opacity 300ms var(--ease),visibility 0s linear 300ms}
+.story-card.on{opacity:1;visibility:visible;transition-delay:0s;animation:m-tumble 700ms var(--ease) backwards;--dy:-24px;--r:-4deg;--s:.92}
+.story-card span{display:grid;place-items:center;width:var(--s40);height:var(--s40);border-radius:9999px;background:var(--sun);font-weight:500;margin-bottom:var(--s12)}
+.story-card h3{font-weight:400;font-size:var(--x2);line-height:1.3;color:var(--deep)}
+.story-card p{margin-top:var(--s8);font-weight:400}
+.story-bar{position:absolute;left:var(--s24);right:var(--s24);bottom:var(--s48);height:var(--s4);border-radius:2px;background:rgba(255,255,255,.55);overflow:hidden;z-index:3}
+.story-bar i{display:block;height:100%;background:var(--orange);transform-origin:left;transform:scaleX(var(--p,0))}
+.story-hint{position:absolute;right:var(--s24);top:var(--s80);z-index:3;padding:var(--s4) var(--s16);border-radius:9999px;font-size:var(--sm);letter-spacing:.1em;text-transform:uppercase}
+/* no motion (or no video file): everything is visible, normal page flow, the video keeps its own controls */
+.story-static .story-track{height:auto}
+.story-static .story-sticky{position:static;height:auto;display:block;cursor:auto}
+.story-static .story-sticky video{position:static;height:auto;max-height:70vh}
+.story-static .story-cards{display:grid;gap:var(--s16);padding:var(--s24)}
+.story-static .story-card{grid-area:auto;opacity:1;visibility:visible;animation:none}
+.story-static .story-bar,.story-static .story-hint{display:none}
+.no-video .story-sticky video{display:none}
+
+@media(prefers-reduced-motion:reduce){.story-card.on{animation:none}}

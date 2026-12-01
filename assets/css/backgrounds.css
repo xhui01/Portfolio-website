@@ -1,0 +1,134 @@
+/* ==========================================================================
+   BACKGROUNDS: one calm, continuous journey through your own palette.
+   Load AFTER style_001.css, motion.css and features.css:
+     <link rel="stylesheet" href="assets/css/backgrounds.css">
+   Colour rule (60 / 30 / 10):  60% paper + sand (--paper, --paper2)  |  30% greens (--pale, --sage, --green, --deep)  |  10% warm accents (--sun, --orange)
+   Rhythm down the page:  hero (paper to soft green)  ->  about (paper, arches)  ->  projects (sage stage so the cream cards pop)
+   ->  story (video)  ->  tagline (deep green panel, the one dark moment)  ->  skills (paper, dot grid)  ->  process (sand band)
+   ->  experience (paper, green glow)  ->  contact (pale to sage, arches: the same shapes as the hero, so the page ends where it began).
+   Every block below is separate: delete one block and only that section goes back to plain paper.
+   ========================================================================== */
+
+/* ---- 0. SETUP ---- */
+html{overflow-x:clip}          /* the full width bands are 100vw wide; this stops a sideways scrollbar. (clip, not hidden, so the sticky Story video still works) */
+:root{--soft-green:#E8EDD6}     /* paper with a breath of green: used for gradients only */
+
+/* Soft light that stays with the screen: a warm glow top right, a green glow bottom left. Only visible where a section has no band of its own. */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(55vmax 55vmax at 100% -8%,rgba(244,196,106,.20),transparent 62%),
+             radial-gradient(60vmax 60vmax at -8% 108%,rgba(166,197,142,.24),transparent 62%)}
+
+/* The sections used to fade in as a whole, which would also fade their background in and out.
+   Now only the CONTENT fades and slides (it looks the same), and the background stays where it is. */
+.js .rise{opacity:1;transform:none;transition:none}
+.js .rise>*{transition:opacity 700ms var(--ease),transform 700ms var(--ease)}
+.js .rise:not(.in)>*{opacity:0;transform:translateY(32px)}
+.js .rise.in>*{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .rise>*{transform:none!important}}
+
+/* shared by every band: a layer behind the section, as wide as the screen */
+.hero,#about,#projects,.tagline,#skills,#process,#experience,#contact{position:relative;isolation:isolate}
+:where(.hero,#about,#projects,.tagline,#skills,#process,#experience,#contact)::before,
+:where(.hero,#about,#projects,.tagline,#skills,#process,#experience,#contact)::after{
+  content:"";position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;pointer-events:none}
+@keyframes bg-drift{to{transform:translateY(-10px)}}                 /* very slow float: transform only */
+:where(#about,#projects,.tagline,#process,#experience)::after{animation:bg-drift 9s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){:where(#about,#projects,.tagline,#process,#experience)::after{animation:none}}
+
+/* ---- 1. HERO: paper turning soft green toward the ground line, warm sun glow, flat dots, quiet rings under the character ---- */
+.hero::before{
+  background:
+    radial-gradient(circle at 12% 34%,var(--sun) 0 9px,transparent 10px),
+    radial-gradient(circle at 88% 22%,var(--orange) 0 6px,transparent 7px),
+    radial-gradient(circle at 82% 66%,var(--sage) 0 13px,transparent 14px),
+    radial-gradient(circle at 17% 72%,var(--pale) 0 18px,transparent 19px),
+    radial-gradient(circle at 9% 14%,rgba(244,196,106,.34) 0,rgba(244,196,106,0) 22%),
+    radial-gradient(circle at 93% 36%,rgba(166,197,142,.30) 0,rgba(166,197,142,0) 24%),
+    radial-gradient(ellipse 46% 38% at 50% 80%,rgba(213,226,188,.85) 0,rgba(213,226,188,0) 100%),
+    linear-gradient(180deg,var(--paper) 0%,var(--paper) 50%,var(--soft-green) 100%)}
+.hero::after{
+  background:repeating-radial-gradient(circle at 50% 82%,transparent 0 74px,rgba(35,74,64,.075) 74px 75px);
+  -webkit-mask-image:radial-gradient(circle at 50% 82%,#000 0,#000 38%,transparent 72%);mask-image:radial-gradient(circle at 50% 82%,#000 0,#000 38%,transparent 72%)}
+
+/* ---- 2. ABOUT: stays paper. A pale arch pair and a sun in the corners, the same shapes as your portrait frame ---- */
+#about::before{background:radial-gradient(circle at 6% 14%,rgba(244,196,106,.20) 0,rgba(244,196,106,0) 26%)}
+#about::after{
+  background:
+    radial-gradient(circle at 93% 16%,rgba(244,196,106,.55) 0 34px,transparent 35px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cpath d='M0 300V150A75 75 0 0 1 150 150V300Z' fill='%23D5E2BC'/%3E%3Cpath d='M150 300V110A75 75 0 0 1 300 110V300Z' fill='%23A6C58E' fill-opacity='.7'/%3E%3Ccircle cx='60' cy='300' r='56' fill='%23F4C46A' fill-opacity='.7'/%3E%3C/svg%3E") right 3vw bottom 0/min(26vw,300px) auto no-repeat}
+
+/* ---- 3. PROJECTS: a sage stage. The cream cards are lighter than their surroundings, so they stand out; the dimmed back of the ring sinks into the green ---- */
+#projects::before{
+  background:
+    /* radial-gradient(ellipse 52% 46% at 50% 56%,rgba(166,197,142,.50) 0,rgba(166,197,142,0) 72%),
+    linear-gradient(180deg,transparent 0,rgba(213,226,188,.70) 20%,rgba(213,226,188,.70) 80%,transparent 100%)} */
+    radial-gradient(circle at 12% 34%,var(--sun) 0 9px,transparent 10px),
+    radial-gradient(circle at 88% 22%,var(--orange) 0 6px,transparent 7px),
+    radial-gradient(circle at 82% 66%,var(--sage) 0 13px,transparent 14px),
+    radial-gradient(circle at 17% 72%,var(--pale) 0 18px,transparent 19px),
+    radial-gradient(circle at 9% 14%,rgba(244,196,106,.34) 0,rgba(244,196,106,0) 22%),
+    radial-gradient(circle at 93% 36%,rgba(166,197,142,.30) 0,rgba(166,197,142,0) 24%),
+    radial-gradient(ellipse 46% 38% at 50% 80%,rgba(213,226,188,.85) 0,rgba(213,226,188,0) 100%),
+    linear-gradient(180deg,var(--paper) 0%,var(--paper) 50%,var(--soft-green) 100%)}
+#projects::after{
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -40 160 360'%3E%3Cstyle%3E%40keyframes swl%7Bfrom%7Btransform:rotate(1deg)%7Dto%7Btransform:rotate(-5deg)%7D%7D.sw%7Btransform-box:fill-box%3Btransform-origin:50%25 100%25%3Banimation:swl 2.4s ease-in-out 0s infinite alternate%7D%40media(prefers-reduced-motion:reduce)%7B.sw%7Banimation:none%7D%7D%3C/style%3E%3Cg class='sw'%3E%3Cg%3E%3Cpath d='M80 320C70 240 78 140 96 20' fill='none' stroke='%232F6150' stroke-width='3' stroke-opacity='.45'/%3E%0A%3Cg fill='%23A6C58E' fill-opacity='.6'%3E%3Cpath transform='translate(74 250) rotate(-55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(76 190) rotate(55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(82 130) rotate(-55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(90 70) rotate(55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3C/g%3E%0A%3Cg fill='%23F4C46A' fill-opacity='.75'%3E%3Cpath transform='translate(96 22) rotate(6) scale(.8)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(72 300) rotate(-50) scale(.8)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") left 2vw bottom 0%/min(11vw,140px) auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -40 160 360'%3E%3Cstyle%3E%40keyframes swr%7Bfrom%7Btransform:rotate(-1deg)%7Dto%7Btransform:rotate(5deg)%7D%7D.sw%7Btransform-box:fill-box%3Btransform-origin:50%25 100%25%3Banimation:swr 2.9s ease-in-out -1.2s infinite alternate%7D%40media(prefers-reduced-motion:reduce)%7B.sw%7Banimation:none%7D%7D%3C/style%3E%3Cg class='sw'%3E%3Cg transform='translate(160 0) scale(-1 1)'%3E%3Cpath d='M80 320C70 240 78 140 96 20' fill='none' stroke='%232F6150' stroke-width='3' stroke-opacity='.45'/%3E%0A%3Cg fill='%23A6C58E' fill-opacity='.6'%3E%3Cpath transform='translate(74 250) rotate(-55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(76 190) rotate(55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(82 130) rotate(-55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(90 70) rotate(55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3C/g%3E%0A%3Cg fill='%23F4C46A' fill-opacity='.75'%3E%3Cpath transform='translate(96 22) rotate(6) scale(.8)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(72 300) rotate(-50) scale(.8)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right 2vw top 14%/min(11vw,140px) auto no-repeat}
+/* floor shadow and a thin orbit line under the ring (behind the cards, never on top of them) */
+.ring-stage::before,.ring-stage::after{content:"";position:absolute;left:50%;z-index:-1;transform:translateX(-50%);pointer-events:none}
+.ring-stage::before{bottom:var(--s12);width:min(86%,860px);height:64px;background:radial-gradient(ellipse at center,rgba(31,59,53,.24) 0,rgba(31,59,53,0) 70%)}
+.ring-stage::after{bottom:var(--s16);width:min(94%,1000px);height:88px;border:1px dashed rgba(35,74,64,.22);border-radius:50%}
+
+/* ---- 4. TAGLINE: the one dark moment. A deep green panel with rounded corners (same family as the cards), a sun and a few leaves ---- */
+.tagline{margin-block:var(--s32);padding-block:calc(var(--s96) + var(--s24))}
+.tagline::before,.tagline::after{width:min(100vw - 32px,1360px);margin-left:calc(min(100vw - 32px,1360px)/-2);border-radius:40px}
+.tagline::before{
+  /* background:radial-gradient(ellipse 60% 70% at 50% 120%,rgba(91,143,91,.40) 0,rgba(91,143,91,0) 70%),linear-gradient(180deg,#234A40 0%,#1F3B35 100%)} */
+  background: radial-gradient(
+    ellipse 75% 65% at 50% 56%,
+    rgba(166, 197, 142, 0.5) 15%,
+    rgba(166, 197, 142, 0) 72%
+  )}
+    /* linear-gradient(180deg,transparent 0,rgba(213,226,188,.70) 20%,rgba(213,226,188,.70) 50%,transparent 100%)} */
+.tagline::after{
+  background:
+    radial-gradient(circle at 91% 20%,var(--sun) 0 58px,transparent 59px),
+    radial-gradient(circle at 6% 82%,var(--orange) 0 14px,transparent 15px),
+    radial-gradient(circle at 13% 24%,rgba(166,197,142,.30) 0 36px,transparent 37px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -40 160 360'%3E%3Cstyle%3E%40keyframes swl%7Bfrom%7Btransform:rotate(1deg)%7Dto%7Btransform:rotate(-5deg)%7D%7D.sw%7Btransform-box:fill-box%3Btransform-origin:50%25 100%25%3Banimation:swl 2.6s ease-in-out -0.6s infinite alternate%7D%40media(prefers-reduced-motion:reduce)%7B.sw%7Banimation:none%7D%7D%3C/style%3E%3Cg class='sw'%3E%3Cg%3E%3Cpath d='M80 320C70 240 78 140 96 20' fill='none' stroke='%232F6150' stroke-width='3' stroke-opacity='.45'/%3E%0A%3Cg fill='%23A6C58E' fill-opacity='.6'%3E%3Cpath transform='translate(74 250) rotate(-55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(76 190) rotate(55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(82 130) rotate(-55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(90 70) rotate(55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3C/g%3E%0A%3Cg fill='%23F4C46A' fill-opacity='.75'%3E%3Cpath transform='translate(96 22) rotate(6) scale(.8)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(72 300) rotate(-50) scale(.8)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") left 3% bottom 0/min(9vw,120px) auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -40 160 360'%3E%3Cstyle%3E%40keyframes swr%7Bfrom%7Btransform:rotate(-1deg)%7Dto%7Btransform:rotate(5deg)%7D%7D.sw%7Btransform-box:fill-box%3Btransform-origin:50%25 100%25%3Banimation:swr 3.2s ease-in-out -1.8s infinite alternate%7D%40media(prefers-reduced-motion:reduce)%7B.sw%7Banimation:none%7D%7D%3C/style%3E%3Cg class='sw'%3E%3Cg transform='translate(160 0) scale(-1 1)'%3E%3Cpath d='M80 320C70 240 78 140 96 20' fill='none' stroke='%232F6150' stroke-width='3' stroke-opacity='.45'/%3E%0A%3Cg fill='%23A6C58E' fill-opacity='.6'%3E%3Cpath transform='translate(74 250) rotate(-55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(76 190) rotate(55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(82 130) rotate(-55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(90 70) rotate(55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3C/g%3E%0A%3Cg fill='%23F4C46A' fill-opacity='.75'%3E%3Cpath transform='translate(96 22) rotate(6) scale(.8)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(72 300) rotate(-50) scale(.8)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") right 4% bottom 0/min(9vw,120px) auto no-repeat}
+.tagline p{color:var(--paper)}                 /* light text on the dark panel; the words still light up one by one */
+
+/* ---- 5. SKILLS: paper with a fine dot grid that fades out toward the edges ---- */
+#skills::before{
+  background:radial-gradient(circle,rgba(35,74,64,.16) 1.2px,transparent 1.7px) 0 0/22px 22px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 20%,transparent 78%);mask-image:radial-gradient(ellipse 60% 62% at 50% 50%,#000 20%,transparent 78%)}
+
+/* ---- 6. PROCESS: a sand band (--paper2) that fades in and out, with a sun and leaves ---- */
+#process::before{background:linear-gradient(180deg,transparent 0,var(--paper2) 16%,var(--paper2) 84%,transparent 100%)}
+#process::after{
+  background:
+    radial-gradient(circle at 90% 22%,rgba(244,196,106,.6) 0 46px,transparent 47px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -40 160 360'%3E%3Cstyle%3E%40keyframes swl%7Bfrom%7Btransform:rotate(1deg)%7Dto%7Btransform:rotate(-5deg)%7D%7D.sw%7Btransform-box:fill-box%3Btransform-origin:50%25 100%25%3Banimation:swl 2.7s ease-in-out -0.3s infinite alternate%7D%40media(prefers-reduced-motion:reduce)%7B.sw%7Banimation:none%7D%7D%3C/style%3E%3Cg class='sw'%3E%3Cg%3E%3Cpath d='M80 320C70 240 78 140 96 20' fill='none' stroke='%232F6150' stroke-width='3' stroke-opacity='.45'/%3E%0A%3Cg fill='%23A6C58E' fill-opacity='.6'%3E%3Cpath transform='translate(74 250) rotate(-55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(76 190) rotate(55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(82 130) rotate(-55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(90 70) rotate(55)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3C/g%3E%0A%3Cg fill='%23F4C46A' fill-opacity='.75'%3E%3Cpath transform='translate(96 22) rotate(6) scale(.8)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3Cpath transform='translate(72 300) rotate(-50) scale(.8)' d='M0 0C14-20 14-46 0-64C-14-46-14-20 0 0Z'/%3E%3C/g%3E%3C/g%3E%3C/g%3E%3C/svg%3E") left 2vw bottom 6%/min(10vw,130px) auto no-repeat}
+
+/* ---- 7. EXPERIENCE: paper with a green glow on the timeline side and a small mirrored arch pair ---- */
+#experience::before{background:radial-gradient(ellipse 46% 52% at 0 34%,rgba(213,226,188,.85) 0,rgba(213,226,188,0) 70%)}
+#experience::after{
+  background:
+    radial-gradient(circle at 94% 12%,rgba(217,115,58,.28) 0 12px,transparent 13px),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 300'%3E%3Cg transform='translate(300 0) scale(-1 1)'%3E%3Cpath d='M0 300V150A75 75 0 0 1 150 150V300Z' fill='%23D5E2BC'/%3E%3Cpath d='M150 300V110A75 75 0 0 1 300 110V300Z' fill='%23A6C58E' fill-opacity='.7'/%3E%3Ccircle cx='60' cy='300' r='56' fill='%23F4C46A' fill-opacity='.7'/%3E%3C/g%3E%3C/svg%3E") right 2vw bottom 6%/min(16vw,200px) auto no-repeat}
+
+/* ---- 8. CONTACT: the ending. Paper turns pale green, then sage, and the hero's arches stand along the bottom with the same ground line ---- */
+#contact{padding-bottom:calc(var(--s96) + 170px)}
+#contact::before{
+  background:
+    radial-gradient(circle at 50% 8%,rgba(244,196,106,.28) 0,rgba(244,196,106,0) 30%),
+    linear-gradient(180deg,transparent 0,rgba(213,226,188,.95) 38%,var(--sage) 100%)}
+#contact::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 220'%3E%3Cpath d='M0 220V120A60 60 0 0 1 120 120V220Z' fill='%235B8F5B'/%3E%3Cpath d='M120 220V70A60 60 0 0 1 240 70V220Z' fill='%232F6150'/%3E%3Cpath d='M240 220V140A60 60 0 0 1 360 140V220Z' fill='%2386AF73'/%3E%3Cpath d='M360 220V100A60 60 0 0 1 480 100V220Z' fill='%23234A40'/%3E%3Ccircle cx='60' cy='220' r='46' fill='%23A6C58E'/%3E%3Ccircle cx='300' cy='220' r='40' fill='%235B8F5B'/%3E%3Crect y='216' width='480' height='4' fill='%23234A40'/%3E%3C/svg%3E") repeat-x center bottom/auto 190px}
+
+/* small screens: calmer shapes so text always stays easy to read */
+@media(max-width:700px){
+  #about::after,#projects::after,#process::after,#experience::after{opacity:.55}
+  #contact::after{background-size:auto 130px}#contact{padding-bottom:calc(var(--s96) + 110px)}
+  .tagline::before,.tagline::after{border-radius:28px}
+}

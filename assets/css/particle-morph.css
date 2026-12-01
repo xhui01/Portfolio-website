@@ -1,0 +1,11 @@
+/* PARTICLE MORPH for the 3D ring gallery. Load AFTER style_001.css / features.css.
+   While the particles fly in, the real cards are invisible; when they land, the real cards fade in
+   and the particle canvas fades out.
+
+   IMPORTANT: never put opacity on .ring-spin. It has transform-style:preserve-3d, and any opacity below 1 on such an
+   element makes the browser flatten the whole 3D ring into one plane. The fade is done on each card face instead. */
+.pm-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;opacity:1;transition:opacity 700ms var(--ease)}
+.ring.pm-on:not(.pm-done) .face{opacity:0;pointer-events:none;transition:none}
+.ring.pm-on.pm-done .face{transition:opacity 700ms var(--ease),box-shadow 300ms var(--ease)}   /* opacity goes back to 1 (the normal value) */
+.ring.pm-on.pm-done .pm-canvas{opacity:0}
+@media(prefers-reduced-motion:reduce){.pm-canvas{display:none}}
